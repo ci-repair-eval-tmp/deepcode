@@ -40,10 +40,10 @@ class CLIInterface:
         self.is_running = True
         self.processing_history = []
         self.enable_indexing = True  # Default configuration
-        
+
         # Load segmentation config from the same source as UI
         self._load_segmentation_config()
-        
+
         # Initialize tkinter availability
         self._init_tkinter()
 
@@ -64,7 +64,7 @@ class CLIInterface:
         """Save segmentation configuration to mcp_agent.config.yaml"""
         import yaml
         import os
-        
+
         # Get the project root directory (where mcp_agent.config.yaml is located)
         current_file = os.path.abspath(__file__)
         cli_dir = os.path.dirname(current_file)  # cli directory
@@ -81,7 +81,9 @@ class CLIInterface:
                 config["document_segmentation"] = {}
 
             config["document_segmentation"]["enabled"] = self.segmentation_enabled
-            config["document_segmentation"]["size_threshold_chars"] = self.segmentation_threshold
+            config["document_segmentation"]["size_threshold_chars"] = (
+                self.segmentation_threshold
+            )
 
             # Write updated config
             with open(config_path, "w", encoding="utf-8") as f:
@@ -178,9 +180,7 @@ class CLIInterface:
         # Display current configuration
         pipeline_mode = "🧠 COMPREHENSIVE" if self.enable_indexing else "⚡ OPTIMIZED"
         index_status = "✅ Enabled" if self.enable_indexing else "🔶 Disabled"
-        segmentation_mode = (
-            "📄 SMART" if self.segmentation_enabled else "📋 TRADITIONAL"
-        )
+        segmentation_mode = "📄 SMART" if self.segmentation_enabled else "📋 TRADITIONAL"
 
         menu = f"""
 {Colors.BOLD}{Colors.CYAN}╔═══════════════════════════════════════════════════════════════════════════════╗
@@ -273,7 +273,8 @@ class CLIInterface:
 
         if file_path:
             self.print_status(
-                f"File selected: {os.path.basename(file_path)}", "success"
+                f"File selected: {os.path.basename(file_path)}",
+                "success",
             )
             return file_path
         else:
@@ -345,7 +346,8 @@ class CLIInterface:
                     continue
 
             self.print_status(
-                f"File validated: {os.path.basename(file_path)}", "success"
+                f"File validated: {os.path.basename(file_path)}",
+                "success",
             )
             return file_path
 
@@ -404,7 +406,8 @@ class CLIInterface:
             is_academic = any(domain in url.lower() for domain in academic_domains)
             if not is_academic and not url.lower().endswith(".pdf"):
                 self.print_status(
-                    "URL doesn't appear to be from a known academic platform", "warning"
+                    "URL doesn't appear to be from a known academic platform",
+                    "warning",
                 )
                 proceed = (
                     input(f"{Colors.YELLOW}Process anyway? (y/n): {Colors.ENDC}")
@@ -564,7 +567,9 @@ class CLIInterface:
         end_time = time.time() + duration
 
         print(
-            f"{Colors.BOLD}{Colors.CYAN}{message}... {Colors.ENDC}", end="", flush=True
+            f"{Colors.BOLD}{Colors.CYAN}{message}... {Colors.ENDC}",
+            end="",
+            flush=True,
         )
 
         i = 0
@@ -790,8 +795,8 @@ class CLIInterface:
 ║         ✗ Smart segmentation (Disabled)                                      ║
 ║                                                                               ║
 ║  {Colors.YELLOW}Current Settings:{Colors.CYAN}                                                         ║
-║    Pipeline: {'🧠 Comprehensive Mode' if self.enable_indexing else '⚡ Optimized Mode'}                                          ║
-║    Document: {'📄 Smart Segmentation' if segmentation_enabled else '📋 Traditional Processing'}                                ║
+║    Pipeline: {"🧠 Comprehensive Mode" if self.enable_indexing else "⚡ Optimized Mode"}                                          ║
+║    Document: {"📄 Smart Segmentation" if segmentation_enabled else "📋 Traditional Processing"}                                ║
 ║    Threshold: {segmentation_threshold} characters                                    ║
 ║                                                                               ║
 ║  {Colors.OKGREEN}[T] Toggle Pipeline    {Colors.BLUE}[S] Toggle Segmentation    {Colors.FAIL}[B] Back{Colors.CYAN}     ║

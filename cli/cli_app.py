@@ -48,7 +48,6 @@ class CLIApp:
         """清理MCP应用 - 使用工作流适配器"""
         await self.workflow_adapter.cleanup_mcp_app()
 
-
     async def process_input(self, input_source: str, input_type: str):
         """处理输入源（URL或文件）- 使用升级版智能体编排引擎"""
         try:
@@ -73,7 +72,8 @@ class CLIApp:
                 # 显示完成状态
                 final_stage = 8 if self.cli.enable_indexing else 5
                 self.cli.display_processing_stages(
-                    final_stage, self.cli.enable_indexing
+                    final_stage,
+                    self.cli.enable_indexing,
                 )
                 self.cli.print_status(
                     "🎉 Agent orchestration completed successfully!", "complete"
@@ -246,7 +246,8 @@ class CLIApp:
 
                 else:
                     self.cli.print_status(
-                        "Invalid choice. Please select U, F, T, C, H, or Q.", "warning"
+                        "Invalid choice. Please select U, F, T, C, H, or Q.",
+                        "warning",
                     )
 
                 # 询问是否继续
@@ -280,20 +281,20 @@ async def main():
     finally:
         end_time = time.time()
         print(
-            f"\n{Colors.BOLD}{Colors.CYAN}⏱️  Total runtime: {end_time - start_time:.2f} seconds{Colors.ENDC}"
+            f"\n{Colors.BOLD}{Colors.CYAN}⏱️  Total runtime: {end_time - start_time:.2f} seconds{Colors.ENDC}",
         )
 
         # 清理缓存文件
         print(f"{Colors.YELLOW}🧹 Cleaning up cache files...{Colors.ENDC}")
         if os.name == "nt":  # Windows
             os.system(
-                "powershell -Command \"Get-ChildItem -Path . -Filter '__pycache__' -Recurse -Directory | Remove-Item -Recurse -Force\" 2>nul"
+                "powershell -Command \"Get-ChildItem -Path . -Filter '__pycache__' -Recurse -Directory | Remove-Item -Recurse -Force\" 2>nul",
             )
         else:  # Unix/Linux/macOS
             os.system('find . -type d -name "__pycache__" -exec rm -r {} + 2>/dev/null')
 
         print(
-            f"{Colors.OKGREEN}✨ Goodbye! Thanks for using DeepCode CLI! ✨{Colors.ENDC}"
+            f"{Colors.OKGREEN}✨ Goodbye! Thanks for using DeepCode CLI! ✨{Colors.ENDC}",
         )
 
 
