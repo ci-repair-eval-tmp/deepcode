@@ -664,9 +664,11 @@ async def orchestrate_document_preprocessing_agent(
             # Check if file is actually a PDF by reading the first few bytes
             with open(md_path, "rb") as f:
                 header = f.read(8)
-                if header.startswith(b'%PDF'):
-                    raise IOError(f"File {md_path} is a PDF file, not a text file. Please convert it to markdown format or use PDF processing tools.")
-            
+                if header.startswith(b"%PDF"):
+                    raise IOError(
+                        f"File {md_path} is a PDF file, not a text file. Please convert it to markdown format or use PDF processing tools."
+                    )
+
             with open(md_path, "r", encoding="utf-8") as f:
                 document_content = f.read()
         except Exception as e:
@@ -1048,7 +1050,9 @@ async def synthesize_code_implementation_agent(
 
                 # Save implementation results to file
                 with open(
-                    dir_info["implementation_report_path"], "w", encoding="utf-8"
+                    dir_info["implementation_report_path"],
+                    "w",
+                    encoding="utf-8",
                 ) as f:
                     f.write(str(implementation_result))
                 print(
@@ -1147,7 +1151,8 @@ Please provide a detailed implementation plan that covers all aspects needed for
 
             try:
                 raw_result = await planner.generate_str(
-                    message=formatted_message, request_params=planning_params
+                    message=formatted_message,
+                    request_params=planning_params,
                 )
 
                 print("✅ Planning request completed")
@@ -1166,7 +1171,9 @@ Please provide a detailed implementation plan that covers all aspects needed for
             # Log to SimpleLLMLogger
             if hasattr(logger, "log_response"):
                 logger.log_response(
-                    raw_result, model="ChatPlanningAgent", agent="ChatPlanningAgent"
+                    raw_result,
+                    model="ChatPlanningAgent",
+                    agent="ChatPlanningAgent",
                 )
 
             if not raw_result or raw_result.strip() == "":
@@ -1243,7 +1250,9 @@ async def execute_multi_agent_research_pipeline(
                 analysis_result,
                 download_result,
             ) = await orchestrate_research_analysis_agent(
-                input_source, logger, progress_callback
+                input_source,
+                logger,
+                progress_callback,
             )
         else:
             download_result = input_source  # Use input directly if already processed
